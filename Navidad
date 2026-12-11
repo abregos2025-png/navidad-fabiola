@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09152c">
+  <title>Una Navidad para FABIOLA 🪐</title>
+  <style>
+    :root {
+      --night: #09152c;
+      --gold: #ffd982;
+      --cream: #fff6df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, serif;
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(24,91,83,.28), transparent 48%),
+        linear-gradient(160deg,#071126,#102448 55%,#08172b);
+      display: grid;
+      place-items: center;
+      padding: 34px 18px;
+      position: relative;
+    }
+
+    .scene {
+      width: min(100%,650px);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .eyebrow {
+      color: #d9c99f;
+      font: .72rem Arial,sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem,10vw,4.7rem);
+      color: var(--gold);
+      font-weight: 400;
+      text-shadow: 0 0 25px #ffc85c;
+    }
+
+    .subtitle {
+      color: #e8e5dc;
+      font-size: 1.1rem;
+    }
+
+    .tree-stage {
+      height: 370px;
+      width: min(100%,390px);
+      margin: 15px auto;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .tree {
+      width: 310px;
+      height: 325px;
+      position: relative;
+      margin-bottom: 13px;
+    }
+
+    .top-star {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffe7a0;
+      font-size: 48px;
+      text-shadow: 0 0 28px #ffc85c;
+      animation: pulse 2s infinite;
+    }
+
+    .branch {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(110deg,#0d503e,#21805c,#0b493b);
+      clip-path: polygon(50% 0,100% 100%,0 100%);
+    }
+
+    .branch-one { width:145px;height:132px;top:28px; }
+    .branch-two { width:225px;height:160px;top:91px; }
+    .branch-three { width:305px;height:181px;top:151px; }
+
+    .trunk {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 58px;
+      background: linear-gradient(90deg,#69402b,#a36b42,#603a2a);
+    }
+
+    .ornament {
+      position: absolute;
+      z-index: 3;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bauble);
+      box-shadow: 0 0 12px var(--bauble);
+      animation: twinkle 2s infinite alternate;
+    }
+
+    .o1{top:76px;left:48%;--bauble:#f5d37c}
+    .o2{top:112px;left:36%;--bauble:#d65c5c}
+    .o3{top:133px;left:58%;--bauble:#a8d8d0}
+    .o4{top:163px;left:24%;--bauble:#f5d37c}
+    .o5{top:180px;left:69%;--bauble:#d65c5c}
+    .o6{top:207px;left:42%;--bauble:#a8d8d0}
+    .o7{top:233px;left:15%;--bauble:#d65c5c}
+    .o8{top:247px;left:59%;--bauble:#f5d37c}
+    .o9{top:277px;left:34%;--bauble:#d65c5c}
+    .o10{top:289px;left:78%;--bauble:#a8d8d0}
+
+    .garland {
+      position: absolute;
+      z-index: 2;
+      height: 70px;
+      width: 100%;
+      left: 0;
+      border-bottom: 2px solid rgba(255,220,139,.7);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .garland-one{top:104px}
+    .garland-two{top:180px;transform:rotate(3deg)}
+    .garland-three{top:245px}
+
+    .gift {
+      position: absolute;
+      bottom: 9px;
+      width: 55px;
+      height: 42px;
+      border-radius: 3px;
+      background: #c34d60;
+    }
+
+    .gift-left{left:calc(50% - 116px)}
+    .gift-right{right:calc(50% - 126px);background:#4384a0}
+
+    .wish {
+      color: #e7e1d3;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 440px;
+      margin: 20px auto;
+    }
+
+    .magic-button {
+      border: 1px solid #ffd982;
+      border-radius: 999px;
+      color: #ffedc3;
+      background: rgba(255,255,255,.07);
+      padding: 12px 21px;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+
+    .signature {
+      margin-top: 25px;
+      color: #b7aa91;
+      font: .7rem Arial;
+      letter-spacing: .16em;
+    }
+
+    .snow {
+      position: fixed;
+      top: -14px;
+      z-index: 10;
+      color: white;
+      pointer-events: none;
+      animation: snowfall linear infinite;
+    }
+
+    .lights-off .ornament {
+      opacity: .35;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .lights-off .top-star {
+      text-shadow: none;
+      animation: none;
+    }
+
+    @keyframes snowfall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes twinkle {
+      from { filter: brightness(.82); }
+      to { filter: brightness(1.55); }
+    }
+
+    @keyframes pulse {
+      50% { transform: translateX(-50%) scale(1.13); }
+    }
+
+    @media(max-width:420px) {
+      .tree { transform: scale(.88); transform-origin: bottom center; }
+      .scene { padding: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+
+    <p class="eyebrow">Un deseo brillante para esta Navidad</p>
+
+    <h1>FABIOLA 🪐</h1>
+
+    <p class="subtitle">
+      Que la magia de esta noche ilumine todos tus sueños.
+    </p>
+
+    <div class="tree-stage">
+      <div class="tree">
+
+        <div class="top-star">✦</div>
+
+        <div class="branch branch-one"></div>
+        <div class="branch branch-two"></div>
+        <div class="branch branch-three"></div>
+
+        <div class="garland garland-one"></div>
+        <div class="garland garland-two"></div>
+        <div class="garland garland-three"></div>
+
+        <span class="ornament o1"></span>
+        <span class="ornament o2"></span>
+        <span class="ornament o3"></span>
+        <span class="ornament o4"></span>
+        <span class="ornament o5"></span>
+        <span class="ornament o6"></span>
+        <span class="ornament o7"></span>
+        <span class="ornament o8"></span>
+        <span class="ornament o9"></span>
+        <span class="ornament o10"></span>
+
+        <div class="trunk"></div>
+      </div>
+
+      <div class="gift gift-left"></div>
+      <div class="gift gift-right"></div>
+    </div>
+
+    <p class="wish">
+      Que nunca te falten motivos para sonreír,<br>
+      personas que te quieran y estrellas que te guíen. ✨
+    </p>
+
+    <button class="magic-button" id="lightsButton">
+      ✨ Apagar las lucecitas
+    </button>
+
+    <p class="signature">
+      Hecho con cariño, solo para ti
+    </p>
+
+  </main>
+
+  <script>
+    const snowSymbols = ["❄","·","✧"];
+
+    for(let i=0;i<34;i++){
+      const flake=document.createElement("span");
+      flake.className="snow";
+      flake.textContent=snowSymbols[
+        Math.floor(Math.random()*snowSymbols.length)
+      ];
+      flake.style.left=Math.random()*100+"vw";
+      flake.style.opacity=.3+Math.random()*.65;
+      flake.style.fontSize=8+Math.random()*13+"px";
+      flake.style.animationDuration=8+Math.random()*13+"s";
+      flake.style.animationDelay=-Math.random()*18+"s";
+      document.body.appendChild(flake);
+    }
+
+    const button=document.getElementById("lightsButton");
+
+    button.addEventListener("click",()=>{
+      const off=document.body.classList.toggle("lights-off");
+
+      button.textContent=off
+        ? "💡 Encender las lucecitas"
+        : "✨ Apagar las lucecitas";
+    });
+  </script>
+
+</body>
+</html>
