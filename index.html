@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09152c">
   <title>Una Navidad para FABIOLA 🪐</title>
+
   <style>
     :root {
       --night: #09152c;
@@ -13,7 +14,9 @@
       --cream: #fff6df;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       min-height: 100vh;
@@ -91,9 +94,23 @@
       clip-path: polygon(50% 0,100% 100%,0 100%);
     }
 
-    .branch-one { width:145px;height:132px;top:28px; }
-    .branch-two { width:225px;height:160px;top:91px; }
-    .branch-three { width:305px;height:181px;top:151px; }
+    .branch-one {
+      width:145px;
+      height:132px;
+      top:28px;
+    }
+
+    .branch-two {
+      width:225px;
+      height:160px;
+      top:91px;
+    }
+
+    .branch-three {
+      width:305px;
+      height:181px;
+      top:151px;
+    }
 
     .trunk {
       position: absolute;
@@ -116,16 +133,16 @@
       animation: twinkle 2s infinite alternate;
     }
 
-    .o1{top:76px;left:48%;--bauble:#f5d37c}
-    .o2{top:112px;left:36%;--bauble:#d65c5c}
-    .o3{top:133px;left:58%;--bauble:#a8d8d0}
-    .o4{top:163px;left:24%;--bauble:#f5d37c}
-    .o5{top:180px;left:69%;--bauble:#d65c5c}
-    .o6{top:207px;left:42%;--bauble:#a8d8d0}
-    .o7{top:233px;left:15%;--bauble:#d65c5c}
-    .o8{top:247px;left:59%;--bauble:#f5d37c}
-    .o9{top:277px;left:34%;--bauble:#d65c5c}
-    .o10{top:289px;left:78%;--bauble:#a8d8d0}
+    .o1 {top:76px;left:48%;--bauble:#f5d37c}
+    .o2 {top:112px;left:36%;--bauble:#d65c5c}
+    .o3 {top:133px;left:58%;--bauble:#a8d8d0}
+    .o4 {top:163px;left:24%;--bauble:#f5d37c}
+    .o5 {top:180px;left:69%;--bauble:#d65c5c}
+    .o6 {top:207px;left:42%;--bauble:#a8d8d0}
+    .o7 {top:233px;left:15%;--bauble:#d65c5c}
+    .o8 {top:247px;left:59%;--bauble:#f5d37c}
+    .o9 {top:277px;left:34%;--bauble:#d65c5c}
+    .o10 {top:289px;left:78%;--bauble:#a8d8d0}
 
     .garland {
       position: absolute;
@@ -137,9 +154,9 @@
       border-radius: 0 0 50% 50%;
     }
 
-    .garland-one{top:104px}
-    .garland-two{top:180px;transform:rotate(3deg)}
-    .garland-three{top:245px}
+    .garland-one {top:104px}
+    .garland-two {top:180px;transform:rotate(3deg)}
+    .garland-three {top:245px}
 
     .gift {
       position: absolute;
@@ -150,15 +167,27 @@
       background: #c34d60;
     }
 
-    .gift-left{left:calc(50% - 116px)}
-    .gift-right{right:calc(50% - 126px);background:#4384a0}
+    .gift-left {
+      left:calc(50% - 116px);
+    }
+
+    .gift-right {
+      right:calc(50% - 126px);
+      background:#4384a0;
+    }
 
     .wish {
       color: #e7e1d3;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      max-width: 440px;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      max-width: 460px;
       margin: 20px auto;
+    }
+
+    .heart {
+      display: block;
+      font-size: 2rem;
+      margin-top: 12px;
     }
 
     .magic-button {
@@ -169,6 +198,12 @@
       padding: 12px 21px;
       cursor: pointer;
       font-size: .9rem;
+      transition: background .3s, transform .3s;
+    }
+
+    .magic-button:hover {
+      background: rgba(255,217,130,.15);
+      transform: scale(1.05);
     }
 
     .signature {
@@ -199,28 +234,46 @@
     }
 
     @keyframes snowfall {
-      to { transform: translateY(110vh) rotate(360deg); }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
     }
 
     @keyframes twinkle {
-      from { filter: brightness(.82); }
-      to { filter: brightness(1.55); }
+      from {
+        filter: brightness(.82);
+      }
+      to {
+        filter: brightness(1.55);
+      }
     }
 
     @keyframes pulse {
-      50% { transform: translateX(-50%) scale(1.13); }
+      50% {
+        transform: translateX(-50%) scale(1.13);
+      }
     }
 
     @media(max-width:420px) {
-      .tree { transform: scale(.88); transform-origin: bottom center; }
-      .scene { padding: 2px; }
+      .tree {
+        transform: scale(.88);
+        transform-origin: bottom center;
+      }
+
+      .scene {
+        padding: 2px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <main class="scene">
 
-    <p class="eyebrow">Un deseo brillante para esta Navidad</p>
+    <p class="eyebrow">
+      Un deseo brillante para esta Navidad
+    </p>
 
     <h1>FABIOLA 🪐</h1>
 
@@ -229,6 +282,7 @@
     </p>
 
     <div class="tree-stage">
+
       <div class="tree">
 
         <div class="top-star">✦</div>
@@ -253,15 +307,22 @@
         <span class="ornament o10"></span>
 
         <div class="trunk"></div>
+
       </div>
 
       <div class="gift gift-left"></div>
       <div class="gift gift-right"></div>
+
     </div>
 
     <p class="wish">
-      Que nunca te falten motivos para sonreír,<br>
-      personas que te quieran y estrellas que te guíen. ✨
+      🎄 ¡Feliz Navidad! 🎄
+      <br><br>
+      Que te la pases muy bien este día
+      y tengas un próspero Año Nuevo.
+      <br>
+      Que el próximo año sea aún mejor. ✨
+      <span class="heart">🫶</span>
     </p>
 
     <button class="magic-button" id="lightsButton">
@@ -277,26 +338,29 @@
   <script>
     const snowSymbols = ["❄","·","✧"];
 
-    for(let i=0;i<34;i++){
-      const flake=document.createElement("span");
-      flake.className="snow";
-      flake.textContent=snowSymbols[
-        Math.floor(Math.random()*snowSymbols.length)
-      ];
-      flake.style.left=Math.random()*100+"vw";
-      flake.style.opacity=.3+Math.random()*.65;
-      flake.style.fontSize=8+Math.random()*13+"px";
-      flake.style.animationDuration=8+Math.random()*13+"s";
-      flake.style.animationDelay=-Math.random()*18+"s";
+    for(let i = 0; i < 34; i++) {
+      const flake = document.createElement("span");
+
+      flake.className = "snow";
+
+      flake.textContent =
+        snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.opacity = .3 + Math.random() * .65;
+      flake.style.fontSize = 8 + Math.random() * 13 + "px";
+      flake.style.animationDuration = 8 + Math.random() * 13 + "s";
+      flake.style.animationDelay = -Math.random() * 18 + "s";
+
       document.body.appendChild(flake);
     }
 
-    const button=document.getElementById("lightsButton");
+    const button = document.getElementById("lightsButton");
 
-    button.addEventListener("click",()=>{
-      const off=document.body.classList.toggle("lights-off");
+    button.addEventListener("click", () => {
+      const off = document.body.classList.toggle("lights-off");
 
-      button.textContent=off
+      button.textContent = off
         ? "💡 Encender las lucecitas"
         : "✨ Apagar las lucecitas";
     });
