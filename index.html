@@ -2,489 +2,254 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>FABIOLA 🪐 | Una Navidad especial</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Security</title>
 
-  <style>
-    :root {
-      --night: #071426;
-      --night-soft: #102747;
-      --gold: #f8d98b;
-      --cream: #fff7e8;
-      --green: #176448;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    * { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #020403;
+  color: #00ff66;
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 34px 16px 40px;
-      overflow-x: hidden;
-      color: var(--cream);
-      font-family: Georgia, 'Times New Roman', serif;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 72%, rgba(37, 104, 91, .27), transparent 42%),
-        radial-gradient(ellipse at 50% 0%, #18365a 0%, transparent 55%),
-        linear-gradient(160deg, #050e1d, var(--night) 55%, #091c30);
-      display: flex;
-      justify-content: center;
-      position: relative;
-      isolation: isolate;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    rgba(0,255,80,.04) 2px,
+    transparent 4px
+  );
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .4;
-      background-image:
-        radial-gradient(1px 1px at 12% 18%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 78% 14%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 88% 43%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 22% 57%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 67% 68%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 39% 31%, #fff 98%, transparent);
-    }
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+}
 
-    .scene {
-      width: min(100%, 680px);
-      position: relative;
-      z-index: 1;
-    }
+.top {
+  color: #ff3030;
+  border: 1px solid #ff3030;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 3px;
+  animation: blink 1s infinite;
+}
 
-    .eyebrow {
-      margin: 0;
-      color: #d7c9a9;
-      font: .72rem/1.6 Arial, sans-serif;
-      letter-spacing: .27em;
-      text-transform: uppercase;
-    }
+h1 {
+  text-align: center;
+  font-size: clamp(25px, 6vw, 42px);
+  color: #ff2525;
+  text-shadow: 0 0 15px red;
+  margin-top: 35px;
+}
 
-    h1 {
-      margin: 10px 0 6px;
-      color: var(--gold);
-      font-size: clamp(2.7rem, 10vw, 4.8rem);
-      font-weight: 400;
-      letter-spacing: .05em;
-      text-shadow: 0 0 12px rgba(255, 214, 130, .35), 0 0 32px rgba(255, 190, 82, .26);
-    }
+.subtitle {
+  text-align: center;
+  color: #aaa;
+}
 
-    .subtitle {
-      margin: 0 auto;
-      max-width: 460px;
-      color: #e8e2d5;
-      font-size: clamp(1rem, 3vw, 1.15rem);
-      line-height: 1.6;
-    }
+.terminal {
+  border: 1px solid #00ff66;
+  background: #001208;
+  padding: 20px;
+  margin-top: 25px;
+  min-height: 290px;
+  box-shadow: 0 0 20px #00ff6633;
+}
 
-    .tree-area {
-      min-height: 390px;
-      display: grid;
-      place-items: center;
-      margin: 10px auto 0;
-      position: relative;
-    }
+.line {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  animation: appear .3s ease;
+}
 
-    .real-tree, .letter-tree {
-      grid-area: 1 / 1;
-      width: min(100%, 420px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
+.red {
+  color: #ff3030;
+}
 
-    .real-tree {
-      opacity: 1;
-      transform: scale(1);
-    }
+.yellow {
+  color: #ffe45e;
+}
 
-    .real-tree svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 400px;
-      overflow: visible;
-      filter: drop-shadow(0 18px 22px rgba(0,0,0,.22));
-    }
+.progress {
+  height: 13px;
+  border: 1px solid #00ff66;
+  margin-top: 25px;
+}
 
-    .letter-tree {
-      opacity: 0;
-      transform: scale(.82);
-      pointer-events: none;
-      padding: 24px 0;
-    }
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #00ff66;
+  box-shadow: 0 0 12px #00ff66;
+  transition: width .3s;
+}
 
-    .tree-area.transformed .real-tree {
-      opacity: 0;
-      transform: scale(.82) rotate(-2deg);
-      pointer-events: none;
-    }
+.status {
+  text-align: center;
+  margin-top: 12px;
+  color: #fff;
+}
 
-    .tree-area.transformed .letter-tree {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
+.final {
+  display: none;
+  text-align: center;
+  border: 2px solid #00ff66;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: 0 0 30px #00ff6644;
+}
 
-    .letter-star {
-      color: #ffe9a5;
-      font-size: 3.3rem;
-      line-height: 1.15;
-      text-shadow: 0 0 10px #ffe8a1, 0 0 26px #ffcb66;
-      animation: star-glow 2s ease-in-out infinite alternate;
-      margin-bottom: 8px;
-    }
+.final h2 {
+  color: #00ff66;
+  font-size: 35px;
+}
 
-    .letter-row {
-      width: max-content;
-      max-width: 100%;
-      margin: 2px auto;
-      color: #8ce0a8;
-      font-family: 'Courier New', monospace;
-      font-size: clamp(1.8rem, 7.2vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.03;
-      letter-spacing: .12em;
-      text-shadow: 0 0 9px rgba(84, 224, 145, .4), 0 2px 0 #164d36;
-      opacity: 0;
-      transform: translateY(12px) scale(.86);
-    }
+.final p {
+  color: white;
+  font-size: 18px;
+}
 
-    .tree-area.transformed .letter-row {
-      animation: grow-in .55s cubic-bezier(.2,.8,.2,1) forwards;
-    }
+button {
+  background: #00ff66;
+  border: none;
+  color: black;
+  padding: 14px 25px;
+  font-weight: bold;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
 
-    .tree-area.transformed .letter-row:nth-child(2) { animation-delay: .25s; }
-    .tree-area.transformed .letter-row:nth-child(3) { animation-delay: .52s; }
-    .tree-area.transformed .letter-row:nth-child(4) { animation-delay: .79s; }
-    .tree-area.transformed .letter-row:nth-child(5) { animation-delay: 1.06s; }
-    .tree-area.transformed .letter-row:nth-child(6) { animation-delay: 1.33s; }
-    .tree-area.transformed .letter-row:nth-child(7) { animation-delay: 1.60s; }
-    .tree-area.transformed .letter-row:nth-child(8) { animation-delay: 1.87s; }
+button:hover {
+  background: white;
+}
 
-    .message {
-      max-width: 480px;
-      margin: 0 auto 18px;
-      color: #eee7d9;
-      font-size: clamp(1.05rem, 3vw, 1.2rem);
-      line-height: 1.85;
-    }
+.small {
+  color: #666;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 30px;
+}
 
-    .message strong {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--gold);
-      font-size: 1.35em;
-      font-weight: 400;
-    }
+@keyframes blink {
+  50% { opacity: .35; }
+}
 
-    .heart-hands {
-      display: block;
-      margin-top: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 2.4rem;
-      line-height: 1.2;
-      filter: drop-shadow(0 0 9px rgba(255, 190, 180, .24));
-    }
-
-    .magic-button {
-      border: 1px solid rgba(255, 221, 150, .8);
-      border-radius: 999px;
-      padding: 13px 23px;
-      color: #fff0ce;
-      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,217,130,.08));
-      box-shadow: 0 0 22px rgba(255, 204, 112, .09);
-      font: .94rem Arial, sans-serif;
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-    }
-
-    .magic-button:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 217, 130, .16);
-      box-shadow: 0 0 25px rgba(255, 204, 112, .18);
-    }
-
-    .magic-button:active { transform: scale(.98); }
-    .magic-button:focus-visible { outline: 2px solid #fff0ce; outline-offset: 4px; }
-
-    .signature {
-      margin: 24px 0 0;
-      color: #b8ad98;
-      font: .68rem Arial, sans-serif;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    .snow {
-      position: fixed;
-      top: -18px;
-      z-index: 0;
-      color: rgba(255,255,255,.85);
-      pointer-events: none;
-      user-select: none;
-      animation: snowfall linear infinite;
-    }
-
-    .lights-off .bulb { opacity: .22; filter: none; }
-    .lights-off .star-top { filter: none; }
-
-    @keyframes snowfall {
-      to { transform: translate3d(24px, 110vh, 0) rotate(360deg); }
-    }
-
-    @keyframes grow-in {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes star-glow {
-      from { transform: scale(.94); filter: brightness(.9); }
-      to { transform: scale(1.08); filter: brightness(1.3); }
-    }
-
-    @media (max-width: 430px) {
-      body { padding-top: 26px; }
-      .tree-area { min-height: 340px; }
-      .real-tree svg { max-height: 350px; }
-      .letter-tree { padding: 12px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
 </head>
 
 <body>
-  <main class="scene">
-    <p class="eyebrow">Un deseo brillante para esta Navidad</p>
 
-    <h1>FABIOLA 🪐</h1>
+<div class="container">
 
-    <p class="subtitle">
-      Un arbolito especial hecho para compartir un poquito de magia. ✨
-    </p>
+  <div class="top">
+    ⚠ SECURITY ALERT ⚠
+  </div>
 
-    <section class="tree-area" id="treeArea" aria-label="Árbol navideño interactivo">
+  <h1> SYSTEM BREACH </h1>
 
-      <div class="real-tree" aria-hidden="false">
-        <svg viewBox="0 0 420 410" role="img" aria-label="Árbol de Navidad verde decorado con luces y adornos">
-          <defs>
-            <linearGradient id="needle" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#2c946b"/>
-              <stop offset=".45" stop-color="#176548"/>
-              <stop offset="1" stop-color="#073e32"/>
-            </linearGradient>
+  <p class="subtitle">
+    Inicializando simulación de seguridad...
+  </p>
 
-            <linearGradient id="needleLight" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#4aaa78"/>
-              <stop offset=".48" stop-color="#1b7954"/>
-              <stop offset="1" stop-color="#0b4939"/>
-            </linearGradient>
+  <div class="terminal" id="terminal">
+    <div class="line">> Initializing system...</div>
+    <div class="line">> Loading security modules...</div>
+    <div class="line yellow">> Connection established...</div>
+  </div>
 
-            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#5c3425"/>
-              <stop offset=".5" stop-color="#a36a42"/>
-              <stop offset="1" stop-color="#583322"/>
-            </linearGradient>
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
 
-            <radialGradient id="goldBall">
-              <stop offset="0" stop-color="#fff6c9"/>
-              <stop offset=".45" stop-color="#f6d77e"/>
-              <stop offset="1" stop-color="#bc812e"/>
-            </radialGradient>
+  <div class="status" id="status">
+    PROCESANDO: 0%
+  </div>
 
-            <radialGradient id="redBall">
-              <stop offset="0" stop-color="#ffc0a8"/>
-              <stop offset=".45" stop-color="#c65354"/>
-              <stop offset="1" stop-color="#772d3d"/>
-            </radialGradient>
+  <div class="final" id="final">
+    <h2>JAJAJA 😂</h2>
+    <p>¡CAÍSTE, PENDEJO!</p>
+    <p>NO TE HAN HACKEADO NADA 🤣</p>
+    <p>Te hicieron una broma. ¡VUELVE A RESPIRAR!</p>
+    <button onclick="location.reload()">VOLVER A INICIAR</button>
+  </div>
 
-            <radialGradient id="blueBall">
-              <stop offset="0" stop-color="#c5f2ed"/>
-              <stop offset=".5" stop-color="#5cabb0"/>
-              <stop offset="1" stop-color="#24556f"/>
-            </radialGradient>
+  <p class="small">
+    SIMULACIÓN VISUAL • NO SE ACCEDE AL DISPOSITIVO NI A DATOS PERSONALES
+  </p>
 
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
+</div>
 
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
-              <feGaussianBlur stdDeviation="5"/>
-            </filter>
-          </defs>
+<script>
+const terminal = document.getElementById("terminal");
+const bar = document.getElementById("bar");
+const status = document.getElementById("status");
+const finalScreen = document.getElementById("final");
 
-          <!-- Sombra y tronco -->
-          <ellipse cx="210" cy="385" rx="120" ry="12" fill="#020a12" opacity=".45" filter="url(#softShadow)"/>
-          <path d="M183 319 L237 319 L245 390 L175 390 Z" fill="url(#wood)"/>
-          <path d="M195 326 Q208 350 193 385" fill="none" stroke="#d29a68" stroke-width="3" opacity=".35"/>
+const messages = [
+  ["> Connecting to remote system...", "green"],
+  ["> Device detected: MOBILE DEVICE", "green"],
+  ["> Checking security protocols...", "green"],
+  ["> WARNING: Security simulation running", "yellow"],
+  ["> Analyzing fictional network address: 192.0.2.42", "green"],
+  ["> Simulating file inspection...", "green"],
+  ["> Simulating security breach...", "red"],
+  ["> ALERT: ACCESS DENIED", "red"],
+  ["> SYSTEM OVERRIDE SIMULATION...", "red"],
+  ["> Preparing final message...", "yellow"]
+];
 
-          <!-- Capas del árbol -->
-          <path d="M210 23 C195 52 184 73 170 91 L184 88 L161 111 L181 106 L145 143 L169 137 L126 178 L155 171 L103 218 L139 210 L77 264 L144 249 L122 279 Q210 300 298 279 L276 249 L343 264 L281 210 L317 218 L265 171 L294 178 L251 137 L275 143 L239 106 L259 111 L236 88 L250 91 C236 72 225 51 210 23 Z" fill="url(#needle)" stroke="#0b4938" stroke-width="2" stroke-linejoin="round"/>
+let index = 0;
 
-          <path d="M210 34 C197 65 187 86 174 105 L194 98 L155 146 L184 137 L126 199 L164 187 L101 249 L157 231 L143 272 Q210 291 277 272 L263 231 L319 249 L256 187 L294 199 L236 137 L265 146 L226 98 L246 105 C233 84 222 62 210 34 Z" fill="url(#needleLight)" opacity=".46"/>
+function addLine(text, color) {
+  const line = document.createElement("div");
+  line.className = "line " + (color === "red" ? "red" : color === "yellow" ? "yellow" : "");
+  line.textContent = text;
+  terminal.appendChild(line);
+  terminal.scrollTop = terminal.scrollHeight;
+}
 
-          <!-- Ramas y agujas -->
-          <g fill="none" stroke-linecap="round" opacity=".6">
-            <path d="M207 67 l-20 19 m22-12 l18 17 M185 116 l-29 24 m34-13 l24 18 M155 177 l-39 32 m51-20 l28 17 M126 230 l-39 27 m57-17 l35 15 M233 94 l24 21 m-31 8 l33 20 M260 157 l36 26 m-54-13 l-25 18 M290 211 l34 25 m-49-12 l-26 18" stroke="#75bd83" stroke-width="3"/>
-            <path d="M198 91 l-15 9 m25 23 l-19 11 m-27 49 l-18 15 m59 31 l-25 13 m75-117 l17 12 m-5 70 l22 13 m-23 62 l24 13" stroke="#b0d99b" stroke-width="1.7"/>
-          </g>
+function runSimulation() {
+  if (index < messages.length) {
+    addLine(messages[index][0], messages[index][1]);
 
-          <!-- Guirnaldas -->
-          <path d="M173 105 C220 124 248 135 263 157 C273 173 245 188 174 196 C127 202 111 225 145 240 C190 259 250 255 291 278" fill="none" stroke="#f2d28b" stroke-width="2.3" opacity=".9"/>
+    const percent = Math.round(((index + 1) / messages.length) * 100);
+    bar.style.width = percent + "%";
+    status.textContent = "PROCESANDO: " + percent + "%";
 
-          <path d="M173 105 C220 124 248 135 263 157 C273 173 245 188 174 196 C127 202 111 225 145 240 C190 259 250 255 291 278" fill="none" stroke="#fff1bb" stroke-width=".8" opacity=".75" stroke-dasharray="2 8"/>
+    index++;
+    setTimeout(runSimulation, 1100);
+  } else {
+    setTimeout(() => {
+      status.textContent = "SIMULACIÓN COMPLETADA";
+      finalScreen.style.display = "block";
+      finalScreen.scrollIntoView({ behavior: "smooth" });
+    }, 1000);
+  }
+}
 
-          <!-- Estrella superior -->
-          <g class="star-top" filter="url(#glow)">
-            <path d="M210 4 L216 19 L232 20 L220 30 L224 46 L210 37 L196 46 L200 30 L188 20 L204 19 Z" fill="#ffe59a" stroke="#fff4cb" stroke-width="1.5"/>
-          </g>
-
-          <!-- Esferas navideñas -->
-          <g stroke="#f8e6ba" stroke-width="1">
-            <circle cx="190" cy="117" r="8" fill="url(#redBall)"/>
-            <circle cx="231" cy="143" r="7" fill="url(#goldBall)"/>
-            <circle cx="159" cy="177" r="9" fill="url(#goldBall)"/>
-            <circle cx="267" cy="190" r="9" fill="url(#redBall)"/>
-            <circle cx="211" cy="202" r="8" fill="url(#blueBall)"/>
-            <circle cx="119" cy="245" r="9" fill="url(#redBall)"/>
-            <circle cx="177" cy="253" r="8" fill="url(#goldBall)"/>
-            <circle cx="244" cy="260" r="9" fill="url(#blueBall)"/>
-            <circle cx="300" cy="245" r="8" fill="url(#goldBall)"/>
-            <circle cx="210" cy="286" r="8" fill="url(#redBall)"/>
-          </g>
-
-          <g fill="#fff9e4" opacity=".85">
-            <circle cx="187" cy="114" r="2"/>
-            <circle cx="228" cy="140" r="2"/>
-            <circle cx="156" cy="174" r="2.2"/>
-            <circle cx="264" cy="187" r="2.2"/>
-            <circle cx="208" cy="199" r="2"/>
-            <circle cx="116" cy="242" r="2.2"/>
-            <circle cx="174" cy="250" r="2"/>
-            <circle cx="241" cy="257" r="2.2"/>
-            <circle cx="297" cy="242" r="2"/>
-            <circle cx="207" cy="283" r="2"/>
-          </g>
-
-          <!-- Lucecitas -->
-          <g class="bulb" filter="url(#glow)">
-            <circle cx="173" cy="108" r="3.3" fill="#fff1a8"/>
-            <circle cx="248" cy="145" r="3.2" fill="#ffcc75"/>
-            <circle cx="135" cy="189" r="3.5" fill="#b6f0db"/>
-            <circle cx="282" cy="198" r="3.5" fill="#ffe49a"/>
-            <circle cx="166" cy="226" r="3.2" fill="#ffb5a8"/>
-            <circle cx="230" cy="241" r="3.5" fill="#fff0a3"/>
-            <circle cx="279" cy="268" r="3.2" fill="#b6f0db"/>
-            <circle cx="143" cy="265" r="3.4" fill="#ffdf89"/>
-          </g>
-
-          <!-- Regalos -->
-          <g>
-            <rect x="92" y="337" width="62" height="43" rx="3" fill="#a53d50"/>
-            <rect x="117" y="337" width="11" height="43" fill="#f2cf83"/>
-            <rect x="86" y="330" width="74" height="12" rx="3" fill="#c95864"/>
-            <path d="M122 331 C102 310 96 329 119 337 C142 329 137 310 122 331Z" fill="none" stroke="#f2cf83" stroke-width="4"/>
-
-            <rect x="270" y="345" width="57" height="35" rx="3" fill="#315e85"/>
-            <rect x="293" y="345" width="10" height="35" fill="#f3d68c"/>
-            <rect x="264" y="338" width="69" height="11" rx="3" fill="#497ba0"/>
-            <path d="M298 339 C281 322 278 340 298 345 C319 339 314 322 298 339Z" fill="none" stroke="#f3d68c" stroke-width="4"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Árbol formado con el nombre -->
-      <div class="letter-tree" aria-hidden="true">
-        <div class="letter-star">⭐</div>
-        <div class="letter-row">F</div>
-        <div class="letter-row">FA</div>
-        <div class="letter-row">FAB</div>
-        <div class="letter-row">FABI</div>
-        <div class="letter-row">FABIO</div>
-        <div class="letter-row">FABIOL</div>
-        <div class="letter-row">FABIOLA</div>
-      </div>
-
-    </section>
-
-    <p class="message">
-      <strong>🎄 ¡Feliz Navidad! 🎄</strong>
-      Que te la pases muy bien este día y tengas un próspero Año Nuevo.
-      Que el próximo año sea aún mejor. ✨
-      <span class="heart-hands">🫶</span>
-    </p>
-
-    <button class="magic-button" id="transformButton" type="button">
-      ✨ Transformar en árbol de letras
-    </button>
-
-    <p class="signature">Hecho con cariño, solo para ti</p>
-  </main>
-
-  <script>
-    // Nieve animada
-    const snowSymbols = ["❄", "✧", "·"];
-
-    for (let i = 0; i < 38; i++) {
-      const flake = document.createElement("span");
-      flake.className = "snow";
-      flake.textContent = snowSymbols[
-        Math.floor(Math.random() * snowSymbols.length)
-      ];
-      flake.style.left = Math.random() * 100 + "vw";
-      flake.style.opacity = 0.25 + Math.random() * 0.65;
-      flake.style.fontSize = 8 + Math.random() * 13 + "px";
-      flake.style.animationDuration = 9 + Math.random() * 13 + "s";
-      flake.style.animationDelay = -Math.random() * 18 + "s";
-      document.body.appendChild(flake);
-    }
-
-    // Transformar el árbol al pulsar el botón
-    const treeArea = document.getElementById("treeArea");
-    const transformButton = document.getElementById("transformButton");
-
-    transformButton.addEventListener("click", () => {
-      const transformed = treeArea.classList.toggle("transformed");
-
-      transformButton.textContent = transformed
-        ? "🎄 Volver al arbolito navideño"
-        : "✨ Transformar en árbol de letras";
-
-      document.querySelector(".real-tree").setAttribute(
-        "aria-hidden",
-        String(transformed)
-      );
-
-      document.querySelector(".letter-tree").setAttribute(
-        "aria-hidden",
-        String(!transformed)
-      );
-
-      // Reiniciar la animación para que las letras aparezcan una por una
-      if (transformed) {
-        document.querySelectorAll(".letter-row").forEach((row) => {
-          row.style.animation = "none";
-          void row.offsetWidth;
-          row.style.animation = "";
-        });
-      }
-    });
-  </script>
+setTimeout(runSimulation, 1200);
+</script>
 
 </body>
 </html>
+
