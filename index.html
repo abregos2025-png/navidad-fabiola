@@ -27,7 +27,7 @@ html,body{
   height:100%;
 }
 
-/* NOMBRES */
+/* NOMBRES FLOTANTES */
 
 .name-area{
   position:fixed;
@@ -87,7 +87,7 @@ html,body{
   }
 }
 
-/* REGALO */
+/* REGALO INICIAL */
 
 .intro{
   position:fixed;
@@ -150,9 +150,7 @@ button{
   font-size:13px;
   font-weight:800;
   letter-spacing:1px;
-  box-shadow:
-    0 0 12px #ff4fbd,
-    0 0 30px #ff2db180;
+  box-shadow:0 0 12px #ff4fbd,0 0 30px #ff2db180;
   cursor:pointer;
 }
 
@@ -185,9 +183,7 @@ button:active{transform:scale(.97)}
   color:#ff91d7;
   font-size:clamp(22px,5vw,36px);
   opacity:0;
-  text-shadow:
-    0 0 8px #ff60c7,
-    0 0 20px #e927a5;
+  text-shadow:0 0 8px #ff60c7,0 0 20px #e927a5;
   animation:musicFloat 10s linear infinite;
 }
 
@@ -245,7 +241,7 @@ button:active{transform:scale(.97)}
   bottom:76px;
   right:14px;
   max-width:min(290px,calc(100vw - 28px));
-  padding:9px 13px;
+  padding:10px 13px;
   border:1px solid #ff99d875;
   border-radius:12px;
   background:#210d24ed;
@@ -300,15 +296,15 @@ button:active{transform:scale(.97)}
   <span>♬</span>
 </div>
 
-<!-- TU CANCION MP3 -->
+<!-- CANCION CON SU NOMBRE ORIGINAL -->
 <audio id="musica" preload="auto" loop>
   <source
-    src="Pablo%20Albor%C3%A1n%20-%20Saturno%20(Videoclip%20Oficial).mp3"
+    src="./Pablo%20Albor%C3%A1n%20-%20Saturno%20%28Videoclip%20Oficial%29.mp3"
     type="audio/mpeg">
   Tu navegador no puede reproducir este audio.
 </audio>
 
-<!-- BOTON PARA PAUSAR O REANUDAR -->
+<!-- BOTON MUSICAL -->
 <button
   class="music-toggle"
   id="musicToggle"
@@ -321,7 +317,7 @@ button:active{transform:scale(.97)}
 
 <div class="footer">HECHO CON MUCHO CARIÑO ♥</div>
 
-<!-- PANTALLA DEL REGALO -->
+<!-- REGALO -->
 <div class="intro" id="intro">
   <div>
     <div class="gift">🎁</div>
@@ -334,9 +330,10 @@ button:active{transform:scale(.97)}
 </div>
 
 <script>
-/* =================================
+
+/* ==================================
    MUSICA
-================================= */
+================================== */
 
 const musica = document.getElementById('musica');
 const musicToggle = document.getElementById('musicToggle');
@@ -354,12 +351,13 @@ function hideMusicMessage(){
   musicStatus.hidden = true;
 }
 
-/* INICIAR MUSICA */
+/* INICIAR CANCION */
 
 function startMusic(){
 
-  musica.loop = true;
+  hideMusicMessage();
 
+  // La reproducción comienza con el toque del regalo.
   const promise = musica.play();
 
   if(promise !== undefined){
@@ -368,30 +366,33 @@ function startMusic(){
       musicToggle.textContent = '♫';
       hideMusicMessage();
 
-    }).catch(()=>{
+    }).catch((error)=>{
+
       musicToggle.textContent = '▶';
 
       showMusicMessage(
-        'Toca el botón musical para iniciar la canción.'
+        'No se pudo reproducir. Toca el botón ♫ para intentarlo de nuevo.'
       );
-    });
 
+      console.warn('Error de reproducción:', error);
+    });
   }
 }
 
-/* PAUSAR O CONTINUAR MUSICA */
+/* PAUSAR O REANUDAR */
 
 musicToggle.addEventListener('click',()=>{
 
   if(musica.paused){
 
     musica.play().then(()=>{
+
       musicToggle.textContent = '♫';
       hideMusicMessage();
 
     }).catch(()=>{
       showMusicMessage(
-        'No se pudo iniciar la canción. Revisa el archivo MP3.'
+        'No se pudo iniciar la canción. Comprueba que el MP3 esté subido correctamente.'
       );
     });
 
@@ -405,18 +406,31 @@ musicToggle.addEventListener('click',()=>{
 
 });
 
-/* ERRORES DEL AUDIO */
+/* COMPROBAR ERRORES DEL ARCHIVO */
 
 musica.addEventListener('error',()=>{
+
+  const errorCode = musica.error ? musica.error.code : 0;
+
+  const messages = {
+    1: 'La carga de la canción fue interrumpida.',
+    2: 'No se pudo descargar el archivo de audio.',
+    3: 'El archivo de audio no se pudo decodificar.',
+    4: 'No se encontró el MP3 o el formato no es compatible.'
+  };
+
   musicToggle.textContent = '!';
+
   showMusicMessage(
-    'No se encontró la canción. Revisa el nombre del archivo en GitHub.'
+    (messages[errorCode] || 'No se pudo cargar la canción.') +
+    ' Revisa que el archivo esté junto a index.html y conserve su nombre original.'
   );
+
 });
 
-/* =================================
+/* ==================================
    UNIVERSO DE SATURNO
-================================= */
+================================== */
 
 const canvas = document.getElementById('space');
 const ctx = canvas.getContext('2d');
@@ -441,7 +455,7 @@ let lastNameIndex = -1;
 let isRunning = false;
 
 function random(min,max){
-  return Math.random() * (max-min) + min;
+  return Math.random()*(max-min)+min;
 }
 
 /* AJUSTAR PANTALLA */
@@ -463,9 +477,7 @@ function resize(){
   canvas.style.height = height + 'px';
 
   ctx.setTransform(
-    pixelRatio,0,
-    0,pixelRatio,
-    0,0
+    pixelRatio,0,0,pixelRatio,0,0
   );
 
   stars = Array.from({length:220},()=>({
@@ -591,7 +603,7 @@ function drawHeart(x,y,size,alpha,rotation){
   ctx.restore();
 }
 
-/* CORAZONES FLOTANTES */
+/* CORAZONES FLOTANDO */
 
 function drawHearts(time){
 
@@ -652,8 +664,6 @@ function drawPlanet(cx,cy,radius,time){
 
   ctx.restore();
 
-  /* TEXTURA DEL PLANETA */
-
   ctx.save();
 
   ctx.beginPath();
@@ -704,9 +714,27 @@ function drawPlanet(cx,cy,radius,time){
 
   ctx.globalAlpha=1;
   ctx.restore();
+
+  ctx.save();
+
+  ctx.globalAlpha=.85;
+  ctx.shadowColor='#ff8bd7';
+  ctx.shadowBlur=18;
+  ctx.fillStyle='#ffd8f2';
+
+  ctx.beginPath();
+  ctx.arc(
+    cx+radius*.1,
+    cy-radius*.94,
+    2.2,
+    0,Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.restore();
 }
 
-/* ANILLOS */
+/* ANILLOS GRANDES */
 
 function drawRingHalf(cx,cy,rx,ry,rotation,front){
 
@@ -737,8 +765,7 @@ function drawRingHalf(cx,cy,rx,ry,rotation,front){
 
   ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
   ctx.ellipse(
-    0,0,
-    rx*.55,ry*.55,
+    0,0,rx*.55,ry*.55,
     0,0,Math.PI*2,true
   );
 
@@ -754,9 +781,7 @@ function drawRingHalf(cx,cy,rx,ry,rotation,front){
     ctx.beginPath();
 
     ctx.ellipse(
-      0,0,
-      rx*scale,
-      ry*scale,
+      0,0,rx*scale,ry*scale,
       0,0,Math.PI*2
     );
 
@@ -839,7 +864,7 @@ function drawReflection(cx,cy,radius){
   );
 }
 
-/* DESTELLOS DE LUZ */
+/* DESTELLOS */
 
 function drawExtraStreaks(cx,cy,rx,ry){
 
@@ -877,7 +902,7 @@ function drawExtraStreaks(cx,cy,rx,ry){
   ctx.globalAlpha=1;
 }
 
-/* DIBUJAR TODO EL UNIVERSO */
+/* DIBUJAR UNIVERSO */
 
 function drawScene(time){
 
@@ -901,24 +926,18 @@ function drawScene(time){
     cx,cy+radius*2.05,radius*.9
   );
 
-  drawExtraStreaks(
-    cx,cy,ringX,ringY
-  );
+  drawExtraStreaks(cx,cy,ringX,ringY);
 
-  // ANILLOS TRASEROS
   drawRingHalf(
     cx,cy,ringX,ringY,rotation,false
   );
 
-  // PLANETA
   drawPlanet(cx,cy,radius,time);
 
-  // ANILLOS DELANTEROS
   drawRingHalf(
     cx,cy,ringX,ringY,rotation,true
   );
 
-  // BRILLITOS
   for(let i=0;i<8;i++){
 
     const angle=time*.00018+i*(Math.PI/4);
@@ -977,7 +996,7 @@ function animate(time){
 
 function openUniverse(){
 
-  // Iniciar música desde el primer toque.
+  // El primer toque intenta iniciar la canción.
   startMusic();
 
   if(animationFrame){
@@ -993,7 +1012,7 @@ function openUniverse(){
   animationFrame=requestAnimationFrame(animate);
 }
 
-/* REINICIAR UNIVERSO */
+/* VOLVER A EMPEZAR */
 
 function restartUniverse(){
 
@@ -1008,7 +1027,7 @@ function restartUniverse(){
   nameElement.textContent=names[0];
   nameElement.classList.remove('enter');
 
-  // La música continúa sonando al reiniciar.
+  // La música no se reinicia al volver a abrir el regalo.
   drawScene(performance.now());
 }
 
@@ -1022,12 +1041,11 @@ document.getElementById('restart')
 
 window.addEventListener('resize',resize);
 
-/* INICIAR */
+/* INICIO */
 
 resize();
 drawScene(0);
 
 </script>
-
 </body>
 </html>
